@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Ýokumly iýmler we organiki dökünler | Merýem Begençdurdyýewa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f5f7f2;
+            color: #1e2b24;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Sade, profesyonel renkler */
+        :root {
+            --primary-dark: #1a3a2b;
+            --primary: #2c5e3f;
+            --primary-light: #4a785e;
+            --secondary: #8b6e4b;
+            --accent: #c49a6c;
+            --light-bg: #f8faf7;
+            --border: #e0e6db;
+            --text: #1e2b24;
+            --text-light: #4a5a50;
+        }
+
+        /* Header */
+        .hero {
+            background: linear-gradient(145deg, #1a3a2b 0%, #2c5e3f 100%);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            max-width: 900px;
+            margin: 0 auto 1rem;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #c49a6c;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            max-width: 700px;
+            margin: 1rem auto;
+            opacity: 0.9;
+        }
+
+        .student-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Navigasyon */
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            white-space: nowrap;
+        }
+
+        nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-container {
+            display: inline-flex;
+            padding: 0.8rem 1rem;
+            gap: 0.5rem;
+            min-width: 100%;
+            justify-content: center;
+        }
+
+        .nav-container a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 30px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-container a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Ana container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Bölümler */
+        .section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 60px;
+        }
+
+        .section h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .section h3 {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+        }
+
+        .section h4 {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            color: var(--secondary);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        /* Tablolar */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 500px;
+        }
+
+        th {
+            background: var(--primary-dark);
+            color: white;
+            font-weight: 500;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background: #f9fbf8;
+        }
+
+        /* Grid sistem */
+        .grid-2, .grid-3 {
+            display: grid;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .stat-card {
+            background: #f9fbf8;
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Teknik şema */
+        .schema {
+            background: #f9fbf8;
+            padding: 1.5rem;
+            border-radius: 16px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            line-height: 2;
+            border: 1px dashed var(--primary-light);
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .schema span {
+            display: inline-block;
+            background: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            margin: 0.2rem;
+            border: 1px solid var(--primary-light);
+            font-size: 0.85rem;
+        }
+
+        /* Liste */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            padding: 0.5rem 0 0.5rem 2rem;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%232c5e3f"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>') left center no-repeat;
+            background-size: 16px;
+        }
+
+        /* Bilgi kutusu */
+        .info-box {
+            background: #f0f5ea;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border-left: 6px solid var(--accent);
+            margin: 1.5rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid var(--accent);
+            width: 100px;
+            margin: 2rem auto;
+        }
+
+        /* Mobil */
+        @media (max-width: 640px) {
+            .card {
+                padding: 1.2rem;
+            }
+            
+            .nav-container {
+                justify-content: flex-start;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="hero">
+        <h1>
+            Oba hojalyk galyndylaryndan <span>ýokumly iýmleri</span> we <span>organiki dökünleri</span><br>
+            galyndysyz öndürmegiň täze tehnologiýasy
+        </h1>
+        <p>"Altyn asyryň altyn zehinleri" atly ylmy döredijilik bäsleşigi</p>
+        <div class="student-badge">
+            Merýem Begençdurdyýewa • 12-nji „D“ synp • 46-njy ýöriteleşdirilen mekdep • Ak bugdaý etraby • Ahal welaýaty
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-container">
+            <a href="#syn">SY N</a>
+            <a href="#materiallar">Materiallar</a>
+            <a href="#iymlik">Iýmlik maýalary</a>
+            <a href="#hlorella">Hlorella</a>
+            <a href="#gaprin">Gaprin</a>
+            <a href="#biogaz">Biogaz</a>
+            <a href="#biodokun">Biodökün</a>
+            <a href="#ykdysady">Ykdysady</a>
+            <a href="#jemleme">Jemleme</a>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="container">
+
+        <!-- SY N 1 ve 2 (Tüm değerlendirme yazıları) -->
+        <section id="syn" class="section">
+            <h2>SY N (Değerlendirme)</h2>
+            
+            <div class="card">
+                <h3>Birinji syn</h3>
+                <p>Bu iş mallar we guşlar üçin örän ýokumly bolan iýmlik maýalaryny oba hojalygynyň önümçilik galyndylaryndan almagyň tehnologiýasyny işläp düzmek we önümiň fiziki-himiki häsiýetlerini derňemek ýaly möhüm meselä bagyşlanýar. Dünýäniň ähli döwletlerinde bolşy ýaly biziň ýurdumyzda hem iýmlik beloklaryň uly ýetmezçiligi bar. Dünýä tejribesinde bu ýetmezçilik oba hojalygynda ösümlik proteinleriniň önümçiligini ýokarlandyrmak bilen doldurylýar. Ol proteinler medeni oba-hojalyk iýmitleriň düzüminde, ýagny arpa, bugdaý, lýusermanyň we beýlekileriň düzüminde saklanýar. Mundan başgada balyk sükün ununyň önümçiligini, gury süýt önümlerini mysal getirmek bolar. Öý haýwanlaryny iýmitlendirmekde karbamid (moçewina) we ammoniý birleşmeleri az mukdarda proteýini çalşyryp biler.</p>
+                <p>Soňky ýyllarda guşlary we haýwanlary iýmitledirmekde iýmlik maýalary möhüm rol oýnaýar, sebäbi mikroorganizmleriň belok maddalary öndürjiligi ösümliklerlikden binäçe esse ýokarydyr. Häzirki zaman tehnologiýalaryny ulanmak bilen 1 tonna çig maldan 250 kg belok maýalaryny almak bolýar.</p>
+                <p><strong>Türkmenistanda çig mal çeşmeleri:</strong> Däne samany, pagta şulhasy, tüwi gabygy, buýan köküniň şroty, gowaga çöpü, melassadan spirt önümçiliginiň spirtden soňraky bardasy, sellýuloza-kagyz önümçiliginiň galyndysy bolan sulfit şelogy we gamyş. 1 t samanyň sap gury çig malyndan 180 kg iýmlik maýalaryny almak bolar.</p>
+                <div class="info-box">
+                    <p><em>Bu iş bäsleşige hödürlenmäge mynasyp diýip hasap edýärin.</em> — <strong>B. Agaýew</strong>, Aba Annaýew adyndaky Halkara açylyk akademiýasynyň Tebigy bilimler we kompýuter tehnologiýasy kafedrasynyň müdiri</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Ikinji syn</h3>
+                <p>Bu iş hormatly Prezidentimiz Arkadagly Gahryman Serdarymyzyň başlangyjynda kesgitlenen ylymyň we tehnologiýanyň ileri tutulýan ugurlaryna degişlidir. Hödürlenýän işde mallar we guşlar üçin örän ýokumly bolan utgaşdyrylan iými, Türkmenistanyň oba hojalygynyň önümçilik galyndylaryny, gün energiýasyny ulanmak bilen hemmetaraplaýyn gaýtadan işlemek arkaly almagyň tehnologiýasyny işläp düzmäge bagyşlanylypdyr. Häzirki wagtda bütin dünýäde iýmlik beloklaryň ýetmezçiligini bellenilýär. Bu ýetmezçiligi aradan aýyrmak maksady bilen iýmlik maýalaryndan, hlorelladan, gapindan we işlenen selloligninden ybarat bolan utgaşdyrylan iými almagyň täze tehnologiýasy teklip edilýär. Utgaşdyrylan iými öndürmek bilen bir hatarda ýurdumyzyň ýokary toprak şertlerinde ösümlikler tarapyndan ýeňil özleşdirilýän organiki dökün hem alynýar.</p>
+                <p>Şeýle iýmleri atlara berlende olaryň sagdynlygyny we çydamlylygyny artdyrýar. Olaryň tüýlerini ýylmaýar we güýjini dikeltme wagtyny gysgaldýar. Şeýle-de baýtallaryň süýdünüň mukdaryny we ýokumlylygyny artdyrýar. Häzirki zaman tehnologiýalaryny ulanmak bilen 1 tonna çig maldan takmynan 250-300 kg belok maýalaryny almak bolýar. Işde hlorellany almagyň tehnologiýasy hem anyk maglumatlaryň üsti bilen berilipdir. Gün energiýasyny prosesleri amala aşyrmakda ulanmaga uly üns berilipdir. Hlorellany öndürmekde we fermentatorlary gyzdyrmakda gün energiýasyndan peýdalanylýar.</p>
+            </div>
+        </section>
+
+        <!-- I. Materiallar we usullar -->
+        <section id="materiallar" class="section">
+            <h2>I. Materiallar we usullar</h2>
+            
+            <div class="card">
+                <h3>1.1. Ýokumly iýmleriň we organiki dökünleriň Türkmenistanyň halk hojalygyndaky ähmiýeti</h3>
+                <p>Ylmy işimiziň maksady dünýä tejribesini öwrenip we Türkmenistanyň ýerli şertlerini hasaba almak üçin degişli ylmy-barlag işlerini geçirip, mallar we guşlar üçin iň ýokumly bolan utgaşdyrylan iými hem-de ösümlikler tarapyndan aňsat özleşdirilýän organiki döküni täze önümçilik tehnologiýasyny işläp düzmekden ybaratdyr. Şeýlelikde, biziň ylmy-derňew işlerimiziň objekti bolup, Türkmenistanyň iým we dökün önümçilikleri hyzmat etdi. Bu işde Türkmenistanyň ekerançylyk we maldarçylyk pudaklarynyň önümçilik galyndylaryny mallar we guşlar üçin iň ýokumly bolan utgaşdyrylan iýme we biziň ýokary karbonatly topraklarymyzda ösümlikler tarapyndan ýokary derejede özleşdirilige eýe bolan organiki döküne hemmetaraplaýyn gaýtadan işlemek bilen, olaryň ulanylyşynyň netijeliligini ýokarlandyrylýar. Ýokary ykdysady netije almak bilen bir hatarda ekerançylygyň önümçilik galyndylaryny taýýar önümlere gaýtadan işlemek arkaly töwerekdäki gurşawyň hapalanmagynyň hem öňi alynýar. Türkmenistanyň çig mal serişdelerini çykarýan ýurtdan taýýar harytlary öndürýän ýurda öwürmek boýunça aýgytly çäreler bellenilýär. Öňki işläp duran kärhanalaryň durkuny düýpgöter täzelemek we dünýä talaplaryna laýyk gelýän, häzirki zaman tehnikalary we tehnologiýalary bilen üpjün edilen, durmuş üçin zerur bolan önümleri öndürýän täze kärhanalary gurmak girýär. Türkmenistanyň ägirt uly çig mal baýlyklaryny gaýtadan işleýän kärhanalary gurmak wajyp meseleleriň biridir.</p>
+            </div>
+
+            <div class="card">
+                <h3>1.2. Ýokumly iýmleriň we organiki dökünleriň täze tehnologiýasynyň beýany</h3>
+                <p>Türkmenistanyň oba hojalygynyň ekerançylyk pudagy düzüminde sellýuloza saklaýan önümçilik galyndylaryna örän baýdyr. Türkmenistanda iýmlik maýalaryny almak üçin däne samany, gamyş, pagta şulhasy, tüwiniň gabygy, buýan köküniň şroty, üzüm çöpü, üzüm lörtesi, gowaca çöpü, melassadan spirt öndürilende emele gelýän spirtden soňraky barda, sellýuloza-kagyz önümçiliginiň galyndysy bolan sulfat şelogy we beýlekiler hyzmat edip bilerler.</p>
+                
+                <h4>Tehnologiýa prosesi:</h4>
+                <p>Mehaniki prosesden, ýagny owradyjy maşynda başky çig maly külke görnüşe geçirmekden başlanýar. Berlen çig mal 2 owradyjyda maýdaja bölejeklere bölünýär we soňra 3 gidroliz guralyna ýüklenilýär. Zerur bolan temperatura 17, 18, 22, 23, 24 gyzdyryjy ýylylykçalşyjylaryň kömegi bilen döredilýär. Çig malyň düzümindäki sellýuloza 175-190°C temperaturda kükürt kislotasynyň gowşadylan ergininiň täsiri astynda monomerlere dargadylýar. Bu hadysa gidroliz diýlip atlandyrylýar. Gidroliz hadysasy geçip gutarandan soňra massa bitaraplaşdyryjy gurala iberilýär we bu ýerde hek süýdüniň kömegi bilen bitaraplaşdyrylýar. Massa bitaraplaşdyryjydan 4 süzgüç-bölüjä düşürilýär we bu guralda selloliginine hem-de suwuk massa (gidrolizata) bölünýär. Suwuk massa iýmlik maýalaryny ösdürmek üçin 5 fermentatora geçirilýär. Fermentatora iýmlik maýalarynyň arassa kulturasy, iýmitlendiriji duzlaryň (ammofosyň we hlorly kaliniň) erginleri goşulýar we kompressoryň kömegi bilen howa berilýär. Fermentatorda atmosfer howasynyň gatnaşmagynda aerob hadysa amala aşyrylýar. Alnan iýmlik maýalary iým buglaýja gönükdirilýär (7). Selloliginin, ony gaýtadan işlemek üçin niýetlenen fermentatora (6) ýüklenilýär. Fermentator gyzdyryjy ýylylykçalşyjynyň (17), geliokollektoryň (19) ýa-da elektrik gyzdyryjynyň (18) kömegi bilen gyzdyrylýar. Geliokollektorda (19) Gün energiýasy ýylylyk energiýasyna öwrülýär. Fermentatora biogaz emele getiriji bakteriýalar gönezligi berilýär. Hadysanyň netijesinde bölünip çykýan gaz gazgolderde (16) ýygnalýar we ondan kükürtwodorodyň süzgüç-bölüjisine (12) ugradylýar. Gazgolder (16) gazlaryň girişine baglylykda göwrümi ulalýan gazlary saklamak üçin ýörite gapdyr. Kükürtwodoroddan arassalanan metanyň we kömürturşy gazynyň garyndysy gazlary bölmek üçin gaz bölüjisine (separator) (13) gelýär. Şunda bölünip alnan kömürturşy gazy hlorella ösdürmek üçin fotoreaktoryň kabul ediji gabyna (15) iberilýär we metan gazy gaprin ösdürmek üçin 14 fermentatora (14) gönükdirilýär. Iýmlik maýalarynyň (5) we gaprin fermentatorynda (14) gyzdyryjylaryň (20, 22) hem-de sowatmak üçin niýetlenen gradirniň (21) kömegi bilen sazlanylýan hemişelik temperatura saklanýar. Alnan hlorella we gaprin iýmbuglaýja (7) iberilýär. Iým buglaýjyda hlorella, gaprin iýmlik maýalary buglanandan hem-de guralda (8) garyşdyrylandan soňra mallary iýmlemek üçin maldarçylyk toplumyna (9) geçirilýär.</p>
+                <p>Maldarçylyk toplumynyň galyndysy bolan ders gapda (10) we sorujy (nasosyň) (25) ulgamynyň kömegi bilen ýygnalýar hem-de biogaz ösdürmek üçin niýetlenen gurala (11), ýagny metantenke daşalýar. Alnan biogaz kükürtwodoroddan arassalamak üçin niýetlenen gurala (12) iberilýär we soňra bolsa metana hem-de kömürturşy gazyna bölmek üçin separatora (13) geçirilýär. Biogazyň düzüminden bölünip alnan kömürturşy gazy hlorella ösdürmek üçin fotoreaktora (15), metan gazy bolsa gaprin almak üçin fermentatora (14) berilýär.</p>
+
+                <div class="schema">
+                    <span>1-ekerançylyk toplumy</span> → <span>2-owradyjy</span> → <span>3-gidroliz guraly</span> → <span>4-sellolignini bölüji süzgüç</span> → <span>5-maýaösdüriji fermentator</span> → <span>6-sellolignini gaýtadan işlemek fermentatory</span> → <span>7-iýmbulgaýjy gural</span> → <span>8-garyşdyryjy gural</span> → <span>9-maldarçylyk toplumy</span> → <span>10-gap</span> → <span>11-biogaz fermentatory</span> → <span>12-kükürtwodoroddan arassalaýjy gural</span> → <span>13-separator</span> → <span>14-gaprin fermentatory</span> → <span>15-hlorella fotoreaktory</span> → <span>16-gazgolder</span> → <span>17-ýylylykçalşyj</span> → <span>18,22,23,24-gyzdyryjylar</span> → <span>19-geliokollektor</span> → <span>20,23-içki gyzdyryjy</span> → <span>21-gradirni</span> → <span>25-sorujy nasos</span> → <span>26-üç ugurly kran</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- II.1 Iýmlik maýalary -->
+        <section id="iymlik" class="section">
+            <h2>II.1. Iýmlik maýalaryny almagyň tehnologiýasy</h2>
+            
+            <div class="card">
+                <p>Bütin dünýäde iýmlik beloklarynyň ýetmezçiligi bellenilýär. Soňky ýyllarda mallary we guşlary iýmitlendirmek üçin gidroliz we sellýuloza kärhanalarynda öndürilýän iýmlik maýalary ulanylýar. Bu maksat üçin adatça gidrolizatlaryň we sulfit şeloklarynyň uglewodlaryny peýdalanyarlar. Biziň ýurdumyzda iýmlik maýalaryny ösümlik galyndylaryndan almak maksadalaýykdyr.</p>
+
+                <h4>Iýmlik maýalarynyň himiki düzümi (%):</h4>
+                <div class="table-responsive">
+                    <table>
+                        <tr><th>Düzüm bölegi</th><th>Mukdary (%)</th></tr>
+                        <tr><td>Belok</td><td>48-54%</td></tr>
+                        <tr><td>Uglewodlar</td><td>13-16%</td></tr>
+                        <tr><td>Ýaglar</td><td>2-3%</td></tr>
+                        <tr><td>Azotssyz ekstraktiw maddalar</td><td>22-40%</td></tr>
+                        <tr><td>Zola</td><td>6-10%</td></tr>
+                    </table>
+                </div>
+
+                <h4>Aminokislota düzümi (%):</h4>
+                <div class="grid-2">
+                    <div>
+                        <ul>
+                            <li>Arganin — 3,2</li>
+                            <li>Walin — 3,1</li>
+                            <li>Gistidin — 1,4</li>
+                            <li>Izoleýsin — 3,5</li>
+                            <li>Leýsin — 3,7</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>Lizin — 4,4</li>
+                            <li>Metonin — 3,0</li>
+                            <li>Treonin — 2,5</li>
+                            <li>Triptofan — 0,3</li>
+                            <li>Tirozin — 1,2</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p>Şeýle hem iýmlik maýalaryň belogynyň düzümine proteinler, globulinler, albuminler, peptonlar we amidler girýärler.</p>
+
+                <h4>Mineral düzümi (zola):</h4>
+                <p>P₂O₅ — 54,6%; K₂O — 36,5%; MgO — 5,2%; CaO — 1,4%; Si — 1,2%; Na₂O — 0,7%; SO₃ — 0,5%.</p>
+                <p>Mikroelementler (mg%): Fe 10-300; Zn 2-17; Mn 1-26; Cu 0,6-40; Co 0,02-2.</p>
+
+                <h4>Iýmlik maýalarynyň haýwanlara täsiri:</h4>
+                <ul>
+                    <li>Göleleri iýmitlendirmekde 20-30% süýdi çalşýar we olaryň agramyny bir gije-gündizde 650-750 g artdyrýar</li>
+                    <li>1 kg maýalar 4-6 kg süýdi çalşýar we goşmaça 320 g göle massasy</li>
+                    <li>Sygyrlaryň süýt öndürijiligini günde 10-15% we ýaglylygyny 0,40-0,60% artdyrýar</li>
+                    <li>Towuklaryň iýmine 5% iým maýalary goşulanda ýumurtga getirijilik 20-40% köpelýär</li>
+                    <li>1 kg iýmlik maýa goşmaça 3-4 ýumurtga berýär</li>
+                    <li>Kombikormlaryň düzümine 3-5% iýmlik maýalary goşulýar</li>
+                    <li>1 kg iým maýasynda 1,03-1,16 iým birligi bar</li>
+                </ul>
+
+                <p>Öküzleri iýmitlendirmekde bir gije-gündiziň dowamynda her tohumlyk öküze 300 g iýmlik maýalary berilýär we öküzleriň tohumynyň hili gowulanýar: eýakulyatyň göwrümi 16,5%, tohumyň konsentrasiýasy 8,2%, rezistentlilik 16,2%, tohumyň mukdary 8% çenli köpeldi.</p>
+                <p>Iýmlik maýalary derileri gymmat bahaly haýwanlaryň sagdynlygyny we olaryň derileriniň hillini gowulandyrýar. Atlaryň bolsa derilerini ýylmaýar we ýadawlygyndan aýyrýar. Guşlar üçin hem belokly iýmler hökmanydyr. Guşlaryň iýmlerinde 5% iýmlik maýa ulanylanda olaryň ýumurtga getirijiligi guşlaryň görnüşine baglylykda 21-40% artýar. Iýmlik maýalaryny 1 kg towuklara berilse, onda olaryň ýumurtga getirijiligi goşmaça 30-40 sany artýar. Mundan başga-da 1 kg iýmlik maýa towuk etiniň agramyny 2,2-2,9 kg çenli artdyrýar. Iým drožlary gymmat bahaly balyklary köpeltmekde hem üstünlikli ulanylýar.</p>
+            </div>
+        </section>
+
+        <!-- II.2 Hlorella -->
+        <section id="hlorella" class="section">
+            <h2>II.2. Hlorellany almagyň tehnologiýasy</h2>
+            
+            <div class="card">
+                <p>Hlorella diňe tebigy ýa-da emeli ýagtylanmada düzüminde azot, fosfor, kükürt, demir, magniý we beýleki mikro we makroelementleri saklaýan suwuk iýmitlendiriji gurşawda kömürturşy gazynyň hemişelik berilmeginde we emele gelýän kislorodyň çykarylmagynda ösýän fotoawtotrof mikrosuwotydyr. Ýokary temperaturada güýçli depginde ösýän hlorellanyň termofil stammlary has öndürijilikli. Olary ösdürmegiň optimal temperaturasy +35…37°C. Hlorella ösdürilende gurşawyň pH reaksiýasy 5,5-6,5 aralykda saklanylýar. Gurşawyň reaksiýasy ýokarlananda 10% kükürt kislotasynyň ergini bilen, aşaklananda bolsa 10% kaliniň gidrokosidi bilen sazlanylýar.</p>
+                <p>Kiçi senagat we tejribehan gurallarynda adatça battonly kömürturşy gaz 2-5% CO₂ garyndyly howa ýa-da arassa kislorod görnüşinde berilýär. Iri senagat gurallarynda gaz görnüşli ýa-da suwuk ýangyjy ýakmak bilen alnan CO₂ ulanylýar. Kömürturşy gazynyň ýapyk fotoreaktorlara berlişi sagatda 100 litr suspenziýa üçin 10-15 litre deňdir.</p>
+                <p>Iýmitlendiriji gurşaw üçin azodyň çeşmesi hökmünde nitratlar, ammiakly duzlar we moçewina ulanylýar. Uglerodyň çeşmesi hökmünde şeker, spirler, organiki kislotalar we dürli senagat galyndylary hyzmat edýärler. Awtotrof şertlere garanyňda miksotrof şertlerde melassanyň gidrolizaty ulanylanda guralyň öndürijiligi birnäçe esse artýar.</p>
+
+                <h4>Hlorellanyň ýokumlylygy we himiki düzümi (100 g):</h4>
+                <div class="table-responsive">
+                    <table>
+                        <tr><th>Iýmitlendiriji</th><th>Mukdar</th><th>Norma %</th></tr>
+                        <tr><td>Belok</td><td>56 g</td><td>73,7%</td></tr>
+                        <tr><td>Ýaglar</td><td>6,7 g</td><td>12%</td></tr>
+                        <tr><td>Uglewodlar</td><td>11,2 g</td><td>5,1%</td></tr>
+                        <tr><td>Iýmlik süýtüm</td><td>2,5 g</td><td>12,5%</td></tr>
+                    </table>
+                </div>
+
+                <h4>Witaminler:</h4>
+                <div class="table-responsive">
+                    <table>
+                        <tr><th>Witamin</th><th>Mukdar</th></tr>
+                        <tr><td>Beta karotin</td><td>917 mg</td></tr>
+                        <tr><td>B1 (tiamin)</td><td>1,29 mg</td></tr>
+                        <tr><td>B2 (riboflawin)</td><td>3,1 mg</td></tr>
+                        <tr><td>B5 (pantotenik)</td><td>0,13 mg</td></tr>
+                        <tr><td>B6 (piridoksin)</td><td>0,96 mg</td></tr>
+                        <tr><td>B9 (folat)</td><td>2,3 mkq</td></tr>
+                        <tr><td>B12 (kobalamin)</td><td>50 mkq</td></tr>
+                        <tr><td>H (biotin)</td><td>100 mkq</td></tr>
+                    </table>
+                </div>
+
+                <h4>Makro we mikroelementler:</h4>
+                <div class="table-responsive">
+                    <table>
+                        <tr><th>Element</th><th>Mukdar</th></tr>
+                        <tr><td>Kaliý (K)</td><td>882,5 mg</td></tr>
+                        <tr><td>Kalsiý (Ca)</td><td>330 mg</td></tr>
+                        <tr><td>Fosfor (P)</td><td>1210 mg</td></tr>
+                        <tr><td>Demir (Fe)</td><td>210 mg</td></tr>
+                        <tr><td>Ýod (I)</td><td>680,7 mg</td></tr>
+                        <tr><td>Sink (Zn)</td><td>69,8 mg</td></tr>
+                    </table>
+                </div>
+
+                <p>Hlorellanyň düzüminde 45% aňsat özleşdirilýän belok bar. Hlorellada 10 sany çalşyryp bolmaýan aminokislota bar. Mundan başga-da onuň düzümine asparagin we glutamin kislotalary, alanin, sitrulin, tirozin, prolin, γ-aminýag kislotasy, β-alanin girýär. Hlorellanyň düzümindäki nukleýin kislotasynyň mukdary 4%-den 7%-e çenli üýtgeýär. Hlorella karotine, C witamine, B witaminleriň toplumynyň ählisine, E witamine, pantoten we limon kislotalaryna baýdyr. Hlorellanyň düzümindäki ýag 8%-den 18%-e çenli üýtgeýär.</p>
+                <p>Hlorella mallara belokly-witaminli goşundy, biostimulýator hökmünde gerek. Ol belok we mineral madda çalşygyny güýçlendirýär. Hlorella iri şahly mallar pagta önümçiliginiň galyndylary bilen iýmitlendirilende olaryň gossipol kislotasy bilen zäherlenmeginiň garşysyna göreşmek üçin çalşyryp bolmaýan serişdedir. Mallaryň iýmine hlorella goşulanda süýt öndürijiligini 20%, etiň çykymyny 40%, towuklaryň ýumurtga getirijiligini 30% artdyrmak bilen şol bir wagtyň özünde iýmleriň harçlanylyşyny 20% peseldýär. Türkmenistanyň howa şertleri hlorellany öndürmek üçin örän amatlydyr. Standart aýna turbalaryndan ýasalan, birnäçe fotoreaktorlaryň birikmesinden ybarat bolan turba görnüşli fotoreaktorlar has hem amatlydyr.</p>
+            </div>
+        </section>
+
+        <!-- II.3 Gaprin -->
+        <section id="gaprin" class="section">
+            <h2>II.3. Gaprin almagyň tehnologiýasy</h2>
+            
+            <div class="card">
+                <p>Häzirki wagta çenli iýmit beloklaryny öndürmek üçin dünýädäki umumy ýagdaý amatsyz. Biziň ylmy işimizde göz öňünde tutýan tehnologiki çözgütlerimizde, diňe bir gaprini öndürmegiň amatly taraplary bolman, şol bir wagtyň özünde howanyň durmuklylygy ugrundaky göreşe hem goşant goşulýar, sebäbi biziň iýmleri almakda ulanýan bakteriýalarymyz diňe bir metan bilen däl, eýsem atmosferany hapalaýan senagat galyndylary bilen hem iýmitlenýär: biogaz bölünip çykýan CO₂ gazlaryny bolsa hlorellany ýetişdirmek üçin ulanylýar.</p>
+                <p>Ot-iým önümçiligi, oba hojalygynyň iň uly we köp ugurly pudagy hökmünde diňe bir maldarçylykda däl, eýsem oba hojalygynyň ýerlerini dolandyrmakda hem öndürijiligi, dowamlylygyny we girdeýjililigini üpjün etmekde möhüm rol oýnaýar. Ekin önümleri ösýän sebitde mümkün boldugyça çuňňur gaýtadan işlenmeli, goşmaça iş ýerleri, goşmaça baha we girdeji döredilip, şeýlelik bilen obany ösdürmeli. Bu meselede biotehnologiýa möhüm rol oýnaýar.</p>
+                <p>Gaprin maldarçylykda, guşçulykda we balyk ösdürip ýetişdirýän kärhanalarda haýwan iýminiň we belok-witamin goşundysy hökmünde barlagdan geçirilendir. Barlaglaryň netijeleri gapriniň 4 toparlaýyn haýwanlaryň iýmit siňdirişine oňaýly täsir edýändigini görkezýär. Gaprin B witaminlerine baýdyr: B1 — 14,1 mg/kg, B12 — 55 mkq/kg, şeýle hem makro we mikroelementlere baý: 1 kg-da 2,6% kalsiý, 10-12% fosfor bar. Gaprin, zootehniki görkezijilere laýyklykda goşma iýmiň düzüminde 30% mukdarda ulanylýar.</p>
+                <p>Metanda mikrobiologiki belok sintezi pudagyndaky gözlegler, suwuk uglewodorodlarda mikroorganizmleri ösdürip ýetişdirmek prosesleriniň ösmegi bilen bir wagtyň özünde başlandy. Şeýle-de bolsa, biomassanyň pes hasylylygy we tehnologiki prosesi düzmekde kynçylyklar sebäpli tebigy gazda mikrobiologiki belok öndürmek usullarynyň işlenip düzülmegi uzak wagtlap laboratoriýa gözlegleriniň tapgyrynda boldy. Metanotroflaryň işjeň medeniýetleriniň izolýasiýa edilmegi, şeýle hem üznüksiz ösdürip ýetişdirmek tehnologiýasyny ösdürmekde belli bir üstünlikleriň netijesinde ykdysady taýdan kabul ederlikli öndürijiligi üpjün edýän şeýle öndürijilikde bakteriýalaryň has ýokary hasylyny almak mümkün boldy.</p>
+                <p>Pseudomonas we Mikobakterium urugynyň metan-oksitleýji bakteriýalarynyň ýapyk ulgamda aýlanýan gaz-howa garyndysy bolan fermenter medeniýeti ösdürilende, medeniýet suwuklygyndaky biomassanyň konsentrasiýasy 38 sagatda 1,2 g/l SB boldy, biomassanyň öndürijiligi sarp edilen metanyň 1 litri üçin 0,6 g SB boldy. Fermentasiýanyň başynda metanyň we kislorodyň düzümi degişlilikde 25% we 16% boldy. Gaprin 1985-nji ýyldan 1994-nji ýyla çenli Swetlo-Ýarskiý BWK zawodynyň synag zawodynda öndürildi. Görkezilen döwründe öndürilen 40 müň tonna önümiň köpüsi eksporta gitdi.</p>
+                
+                <div class="schema">
+                    Metan → Fermentator → GAB → Suw gaýtarma → Gurudjyjy → Siklon → Bölüji → Gözenekli tor → Gaprin
+                </div>
+            </div>
+        </section>
+
+        <!-- III.1 Biogaz -->
+        <section id="biogaz" class="section">
+            <h2>III.1. Biogaz almagyň tehnologiýasy</h2>
+            
+            <div class="card">
+                <p>Biogazyň alnyşy iki basgançakdan, ýagny turşy we metan basgançaklaryndan ybarat bolmak bilen, turşyň emele gelmeginiň basgançagy organotroflaryň, metanyň emele gelmeginiň basgançagy bolsa litotroflaryň kömegi bilen amala aşyrylýar. Bu mikroorganizmleriň toparlary metantenkde şol bir wagtda bolýarlar, şonuň üçin hem turşynyň we gazyň emele gelmegi ýanaşyk bolup geçýär. Kadaly işleýän metantenkde turşy ajamada emele gelýän önümler ikinji basgançakda gaýtadan işlenilip ýetişdirilýär. Metan emele gelmesi belli bir temperaturalarda bolup geçýär. Iki režimi, ýagny mezofil (30-35°C) we termofil (50-60°C) režimlerini tapawutlandyrýarlar. Bu mikrobiologiki prosesde biogaz emele gelýär. Biogaz (göwrümi boýunça 50% metandan we 50% kömürturşy gazdan ybarat) kükürtden arassalanýar we separatörde metana hem-de kömürturşy gazyna bölünýär. Şunda kömürturşy gaz fotoreaktorda hlorella ösdürmek üçin peýdalanylýar.</p>
+            </div>
+        </section>
+
+        <!-- III.2 Biodökün -->
+        <section id="biodokun" class="section">
+            <h2>III.2. Biodökün almagyň tehnologiýasy</h2>
+            
+            <div class="card">
+                <p>Ylmy işimiz oba hojalygynda biotehnologiýa, esasanam ekinleriň hasylyny artdyrmak üçin toprak dökünlerini almak tehnologiýasyna degişlidir. Soňky ýyllarda senagat we oba hojalygy önümçiliginden dürli organiki galyndylary gaýtadan işlemegiň önümi bolan biodökün, oba hojalygynda has köp ulanylýar. Biodökünde ösümlikler üçin ýeňil özleşdirilýän himiki we fulwik kislotalar, makro- we mikroelementler, aminokislotalar we gibberellinler we beýleki biologiki işjeň maddalar bar. Şonuň üçin biodöküniň ulanylmagy ekin hasylyny ýokarlandyrýar we topragy gurplandyrýar.</p>
+                <p>Gidrolitik fermentatorda sellolignin saklanylýar, hek sepelýär we bölüp alynýar. Zerur bolsa, goşmaça hek goşulmaly, pH 6,8-7,2 bahasynda bolmaly. Bu görnüşde taýýarlanan substrat sellolignini gaýtadan işlenilýän fermentatora ýerleşdirilýär we gurçuklar, bakteriýalar işe girizilýär. Wermikompostasiýa prosesi gutarandan soň, biogaz bölünip çykarylýar we emele gelen biodökün alynýar. Şeýle-de bolsa ligniniň çig mal hökmünde ulanylmagy, ligniniň himiki gurluşynyň çylşyrymlylygy bilen baglanyşykly substratyň uzak wagtlap gaýtadan işlenilmegini talap edýär.</p>
+
+                <h4>Biodöküniň we gumusyň himiki aýratynlyklary (%):</h4>
+                <div class="table-responsive">
+                    <table>
+                        <tr><th>Parametr</th><th>Biodökün</th><th>Gumus</th></tr>
+                        <tr><td>Daşky gurşawyň kislotasy</td><td>6,7</td><td>7,8</td></tr>
+                        <tr><td>Organiki maddalar</td><td>44,9</td><td>23,6</td></tr>
+                        <tr><td>Gum turşulyklary</td><td>3,4</td><td>2,3</td></tr>
+                        <tr><td>Fulw turşulyklary</td><td>2,2</td><td>0,6</td></tr>
+                        <tr><td>Organiki uglerod</td><td>3,31</td><td>1,7</td></tr>
+                        <tr><td>Azot</td><td>3,22</td><td>1,54</td></tr>
+                        <tr><td>Fosfor</td><td>0,49</td><td>0,35</td></tr>
+                        <tr><td>C:N</td><td>1,04</td><td>1,10</td></tr>
+                        <tr><td>Elektrik geçirijilik</td><td>12,1</td><td>3,60</td></tr>
+                    </table>
+                </div>
+
+                <p>pH 7-8 aralygy, optimal pH 7,5. Biogaz bakteriýalary gün şöhlesine çydamsyz, şonuň üçin biodökün topraga berilenden soň biogaz bakteriýalary işjeňligini bes edýär.</p>
+                <p>Mal dökünlerinden alnan biodöküniň himiki düzümini seljermegiň netijeleri tablisada getirilýär. Ýokumly maddalaryň bolmagy bejerilen ösümlikleri işjeň iýmitlendirýär. Biogaz bakteriýalar bilen baýlaşdyrylan biodökün öndürmegiň usuly, şol sanda gurçuklary ulanyp, organiki galyndylary wermikompostirlemek we biodöküne mikroorganizmleri ornaşdyrmak, ozal pH 7-8-e çenli zyýansyzlandyrylan ferma haýwanlarynyň döküninde ulanylýar.</p>
+            </div>
+        </section>
+
+        <!-- Ykdysady görkezijiler -->
+        <section id="ykdysady" class="section">
+            <h2>Ykdysady görkezijiler</h2>
+            
+            <div class="card">
+                <div class="grid-3">
+                    <div class="stat-card">
+                        <div class="stat-number">180 kg</div>
+                        <div class="stat-label">Iým belogy / tonna</div>
+                        <p style="margin-top: 0.5rem;">1 tonna çig maldan ortaça 180 kg-dan gowrak iýmlik beloklary alynýar</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">185 kg</div>
+                        <div class="stat-label">Hlorella / tonna</div>
+                        <p style="margin-top: 0.5rem;">1 tonna çig maldan 185 kg-dan gowrak hlorella alyp bolar</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">200 kg</div>
+                        <div class="stat-label">Gaprin / tonna</div>
+                        <p style="margin-top: 0.5rem;">1 tonna çig maldan ortaça 200 kg-a golaý gaprin alyp bolýar</p>
+                    </div>
+                </div>
+
+                <h4>Baha hasaplamalary:</h4>
+                <div class="grid-2">
+                    <div class="info-box">
+                        <p><strong>Hlorella:</strong><br>
+                        1 kg = 36 USD<br>
+                        1 tonna çig maldan: 185 kg × 36 USD = 6 660 USD<br>
+                        Biodökün: 500 kg × 0,9 USD/kg = 450 USD<br>
+                        <strong>Jemi: 7 110 USD / tonna</strong><br>
+                        1000 tonnadan: 7,11 mln USD</p>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>Iýmlik maýalary:</strong><br>
+                        1 kg = 1100 USD<br>
+                        1 tonnadan 180 kg = 198 000 USD<br>
+                        <strong>1000 tonnadan: 198 mln USD</strong></p>
+                    </div>
+                </div>
+
+                <p><strong>Gaprin:</strong> 1 kg = 17 USD, 1 tonnadan 200 kg = 3 400 USD, 1000 tonnadan 3,4 mln USD.</p>
+
+                <h4>Zawodlar toplumy:</h4>
+                <ul>
+                    <li>Gurluşyk çykdajysy: 190 mln USD</li>
+                    <li>Iş orunlary: 550 adam</li>
+                    <li>Kuwwatlylyk: 5 müň tonna çig mal / ýyl</li>
+                    <li>Ýyllyk girdeji: 157 mln USD</li>
+                    <li>Özüni ödemek möhleti: 2 ýyl</li>
+                    <li>Meýdany: 15 gektar</li>
+                </ul>
+
+                <p><strong>Çig malyň bir tonnasyndan iýmlik maýalaryny almak bilen 20 340 USD, hlorella almak bilen 7 110 USD, gaprin almak bilen 3 400 USD girdeji gazanylar. Müň tonna çig maly gaýtadan işlände jemi girdeji 20,8 mln USD-a golaý bolar.</strong></p>
+            </div>
+        </section>
+
+        <!-- Jemleme we teklifler -->
+        <section id="jemleme" class="section">
+            <h2>Jemleme we teklifler</h2>
+            
+            <div class="card">
+                <p>Bu ylmy işde taýýar önümleri almak üçin çig mal hökmünde Türkmenistanyň ekerançylyk we maldarçylyk pudaklarynyň önümçilik galyndylary ulanylýar. Ylmy işde ýokary ykdysady netije alynmak bilen bir hatarda önümçilik galyndylarynyň töwerekdäki gurşawy hapalamagynyň öňi alynýar.</p>
+                <p>Türkmenistanyň ekerançylyk pudagynyň, şeker önümçiliginiň we üzümdarçylygyň önümçilik galyndylaryny toplumlaýyn gaýtadan işlemegiň tehnologiýasy taýýarlanyldy. Türkmenistanda örän köp mukdardaky pagtanyň öndürilýändigi sebäpli gowaca çöpüniň önümçilik üçin ýeterlik mukdary emele gelýär. Ony tygşytly peýdalanmak möhüm meseleleriň biri bolup durýar. Şeker zawodynyň önümçilik galyndylary bolan melassany we lötü taýýar önümlere gaýtadan işlemek boýunça ylmy-barlag işleri öwrenildi. Melassanyň toplumlaýyn gaýtadan işlenilmegini üpjün edýän döwrebap tehnologiýa we gurallar Türkmenistanyň ýerli şertlerini hasaba almak bilen saýlanylyp alyndy hem-de önümçilige ornaşdyrmaga teklip edildi. Türkmenistanda utgaşdyrylan iými öndürmegiň mümkünçilikleri ylmy taýdan derňeldi we amatly tehnologiki çözgüt kabul edildi. Ösümlik galyndylaryndan Gün energiýasyny peýdalanyp, ýokumly utgaşdyrylan iými we organiki döküni almagyň täze galyndysyz tehnologiýasy işlenilip düzüldi. Maldarçylyk pudagynyň galyndysy bolan dersiň biogaza gaýtadan işlenilmegi netijesinde galyndy hökmünde organiki biodökün emele gelýär. Biodöküniň netijeliligi ylmy taýdan tassyklanylandyr.</p>
+                <p>Işde nazary we amaly taýdan mümkün bolan tehniki çözgütler peýdalanyldy. Biz esasy himiki täsirleşmeleri we fiziki hadysalary tejribehan şertlerinde geçirmek bilen olaryň amaly taýdan mümkündigine doly göz ýetirdik. Ylmy işi önümçilige ornaşdyrmak üçin zerur bolan tehnologiki, energetiki we ykdysady hasaplamalar geçirildi. Bu işiň aýratynlyklarynyň biri hem tehnologiki prosesleri amala aşyrmakda alternatiw energiýa çeşmeleriniň biri bolan Gün energiýasynyň ulanylmagydyr.</p>
+
+                <div class="info-box">
+                    <p><strong>Täzelik:</strong> Oba hojalygynyň ekerançylyk pudagynyň önümçilik galyndylaryny Gün energiýasyny peýdalanyp, ýokumly utgaşdyrylan iýme we organiki döküne hemmetaraplaýyn gaýtadan işlemegiň galyndysyz tehnologiýasy ilkinji gezek hödürlenilýär. Bu tehnologiýada iň täze döwrebap usullar we gurallar ulanylypdyr. Täze tehnologiki çözgütleriň ýerlikli peýdalanylmagy ýokary ykdysady we ekologiki netijeleri almaga mümkünçilik berýär.</p>
+                </div>
+
+                <p>Galyndysyz önümçilik – bu tehnologiýa hadysalaryny gurnamagyň bir görnüşi bolup, şunda önümçiligiň galyndylarynyň mukdary düýpli azaldylýar ýa-da doly suratda taýýar önümlere gaýtadan işlenilýär. Şunuň ýaly önümçiliklerde esasy düzüm bölekleri boýunça sazlanan ýapyk maddy we energetiki akymly tehnologiya çyzgylary ulanylýar. Türkmenistanyň gymmatly çig mal serişdeleriniň doly suratda galyndysyz ulanylmagyny üpjün etmek möhüm ugurlaryň biridir. Bu meseläniň çözülmegi töwerekdäki gurşawy goramak işini düýpli gowulandyrmaga mümkinçilik berer.</p>
+            </div>
+        </section>
+
+        <!-- Edebiýat -->
+        <section class="section">
+            <h2>Edebiýat</h2>
+            <div class="card">
+                <ul>
+                    <li>[8] Önümçilik galyndylaryny arassalamak</li>
+                    <li>[9] Hlorella fotoreaktory</li>
+                    <li>[10-13] Iýmlik maýalarynyň täsiri</li>
+                    <li>[34-53] Tehnologiki çyzgylar</li>
+                    <li>[42] Metanoksitleýji bakteriýalar</li>
+                    <li>[50] Fermentasiýa režimleri</li>
+                    <li>[51,52] Biodökün öndürmek</li>
+                    <li>[43] Mikrobiologiki belok sintezi</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <p><strong>Merýem Begençdurdyýewa</strong></p>
+            <p>12-nji „D“ synp, Tebigy we takyk ugurly okuw derslerini çuňlaşdyryp öwredýän ýöriteleşdirilen 46-njy orta mekdek</p>
+            <p>Ak bugdaý etraby, Ahal welaýaty</p>
+            <hr>
+            <p>“Altyn asyryň altyn zehinleri” atly ylmy döredijilik (taslama) bäsleşigi</p>
+            <p>Biologiýa dersi • Mart 2026</p>
+            <p style="margin-top: 2rem;">🌾 Oba hojalyk galyndylaryndan ýokumly iýmleri we organiki dökünleri galyndysyz öndürmegiň täze tehnologiýasy ☀️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
